@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ВСети.мессенджер — p2p</title>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=WfAQvzWo04X7ilczFDTjGbsQXjs_Ku-KBBvQnzKTaMU4jk8FNYFvmR8hMSIq9iOEebZIJvfUa1cSG_X10E1YLmvrUsUqGsPEYCoCGpCk4-Q-8YE5OpS37K0EBiam_9bceMhglkFHyLsc7qHyxECuX1d-z0_dlbqHcAI6LyxzkE3rtLjEC3KIBDYV33s7oE5ECMUI1MOFZ4Gg4N8aSiq7vrrdDoCmDLRKA9liV7hp9nxE5qcKU16zf3t1ZyMeGVVS_xRnDvqD13it2L28k3lj4Vv27N8YkSEDNfm_KWzoneBrQNjuf_c5lHpXqmf1Jyd3OSnB95R50api6o1KdpREG22fGOXjYcWXshqziQCC__C3IvrXDP7Izk-PCREeyIK8AwkVZXVonhlWI_wArUB02nkac47cB3R6QgyDEULOzyhR_WS4b5u3wr0QeeB8HUy5qjheTozhAaGMoqDds8gTvLPkvK_J0hqYpa13PKQWTXjLoqHwsqKcHA0cJjDbl6GCR-Rk6QJkXCstSjxbKKZz2Z6vm1a5dd68KmN2p0jnEBMyosfbvSh2u8jL-BGbPjWOc9uNwB-Dk4dx4zbX0Cu3c37Erj7pmhO15Z5j9u6dKUovwpiUn6TjUEHeWnbBl7XYp4T0zFdCPYkyc3U-DWpLcEv7_lZ7JqkHhf3gQkoJK8gowuY-oFgbHclSWTA4iISP6VfogbPZrr9aTLzdYKOve6GuNku62OeiTXnrUyPHYhqoXNwJrRvwCflmyw2OzCQJfkWBfxQdvWsTLqgzl_rsyKDUam1dggufawkrbHrkE5QX1gKk4VcXJf9P4mlaOGEGZ5u6S7AVxEFgXcyWPM23XXbu6ILC-zX0VbBjXzkyGNEBDJ9RU_3TWAuz2j9JoBXmkzR1kRGSJ9KSIwdZQgYO2OVHApm9CFQpzKi0wcboEihHn4Gz5LLgHI8TFglw1IwVGlp2tJmmMIuux_vcIUl3_Hb3n-6Z-W_8lvD5RYH8kmvq4Ez7_XaaguEA5_umRrjacKr-3sB4sEuTEwCOxj42lZfPcNfwDIjemgZsk6g0IouTmLY-ADteA-_vQx0q7P53f3GIhfYnx7LmpJecwBRyynaoBIAMAPsAEU0xAjLT2BOm3dZlhIvFz8aYHpXB_kzCA3HxlLniTmsR0sFelUlpOpJOAJAw2kRMOfkC8d-cdV-sbGQdrUR5cUFVWelhOP-G0mExmVi0eg-BFtXtZR6PcFUFohdlMOqZI9QlptSZc3wMaqnlv0wvvW-BXE28ammcfTrM41YZBTQpdpUxbbrlFWfjSpqXgVsaXd_I8o6vzB5yl_wvcjtDb9H8q_W-uMB1y40XynJktsvdCbTK3JQMZ0TrzWtM-zwAwOHouQfcDVvnAfFkPIbJBmCfjPU4dYw5QZ6Z7h1cZPhhkEz2G6oHT1fDdtVW27XVFipECwz6ubF1elh3M6fX7ZvEeyqJd27ff5grZmiKldx2BWBznwAVlNYt3QqpdfvtAudDI7fe9byviZv40GoZmD--LffmfGYloPOdOh8H0GSYLpRe_jcl-5D52IwnEmH2baJo1YlqK9BDKZurvQwNylMqpsWiznu51V5K7IT0Szw60D-_rP1opJffm7wKPjs_xduZjQR_RPhaunbGDIl8ddkyHMlp-duF7rH0DDh_PCWSJ3fXhVudd-GDXm_UHGW7WcZs9_dUR0V6sH0AW3BaCjx5Luqg5zlOpMrrGWv4hqkuClajuRp2CQ" nonce="33d6d4c587879305714cacff456bfb37" charset="UTF-8"></script><script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+    <style>
+        body { background-color: #f7f7f7; color: #1c1e21; font-family: Tahoma, Arial, sans-serif; font-size: 12px; margin: 0; padding: 0; }
+        .panel { background-color: #5b74a8; border-bottom: 1px solid #29447e; color: #ffffff; padding: 12px; text-align: center; font-size: 16px; font-weight: bold; position: sticky; top: 0; z-index: 100; }
+        .konteiner { max-width: 800px; margin: 0 auto; padding: 10px; box-sizing: border-box; }
+        .korobka { background: #fff; border: 1px solid #bdc7d8; padding: 12px; margin-bottom: 10px; border-radius: 2px; }
+        .pole { border: 1px solid #bdc7d8; padding: 6px; width: 100%; box-sizing: border-box; font-size: 13px; margin-bottom: 8px; border-radius: 2px; }
+        .knopka { background-color: #5b74a8; border: 1px solid #29447e; color: #fff; font-weight: bold; padding: 6px 12px; cursor: pointer; border-radius: 2px; font-size: 12px; }
+        .knopka:hover { background-color: #4f6a9e; }
+        .knopka.mini { padding: 2px 6px; font-size: 10px; background-color: #f2f2f2; color: #333; border: 1px solid #999; }
+        .knopka.mini.del { color: #cc0000; }
+        
+        .messenger_layout { display: flex; gap: 12px; }
+        .lebo_kolonka { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; }
+        .spisok_chatov { background: #fff; border: 1px solid #bdc7d8; height: 400px; overflow-y: auto; }
+        .chat_rabochaya_zona { flex: 1; min-width: 0; }
+        
+        .chat_element_spiska { padding: 12px; border-bottom: 1px solid #eceff5; cursor: pointer; font-size: 13px; font-weight: bold; color: #3b5998; }
+        .chat_element_spiska:hover { background-color: #dae1e8; }
+        .chat_element_spiska.vibran { background-color: #5b74a8; color: #fff; }
+        
+        .okno_chat { height: 320px; border: 1px solid #bdc7d8; overflow-y: auto; padding: 8px; background: #fafafa; margin-bottom: 10px; }
+        .sms { margin-bottom: 10px; padding: 8px; border-radius: 4px; max-width: 85%; word-wrap: break-word; position: relative; }
+        .sms.moya { background: #dae1e8; margin-left: auto; }
+        .sms.chuzhaya { background: #eceff5; margin-right: auto; }
+        .avtor { font-weight: bold; color: #3b5998; font-size: 11px; display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .vremya { color: #777; font-size: 10px; font-weight: normal; }
+        .kartinka_v_sms { max-width: 100%; max-height: 180px; display: block; margin-top: 5px; border-radius: 2px; }
+        .upravlenie_sms { margin-top: 4px; display: flex; gap: 8px; justify-content: flex-end; }
+        .metka_edit { font-size: 9px; color: #777; font-style: italic; margin-left: 4px; }
+        
+        .skritiy { display: none !important; }
+        .zagolovok_sekcii { font-weight: bold; background: #eceff5; padding: 6px; border-bottom: 1px solid #bdc7d8; color: #333; }
+
+        /* Мобильная адаптация */
+        @media (max-width: 600px) {
+            .messenger_layout { flex-direction: column; }
+            .lebo_kolonka { width: 100%; }
+            .chat_rabochaya_zona { width: 100%; }
+            .lebo_kolonka.mob_skrit { display: none !important; }
+            .chat_rabochaya_zona.mob_skrit { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="panel">ВСети.мессенджер 💬</div>
+
+    <div class="konteiner">
+        <!-- Вход -->
+        <div id="vhod_blok" class="korobka" style="max-width: 400px; margin: 30px auto;">
+            <div style="font-weight:bold; color:#3b5998; margin-bottom:10px; font-size:13px;">Вход по никнейму</div>
+            <input id="mes_nick" type="text" class="pole" placeholder="Введи свой ник...">
+            <button onclick="войтиВЧат()" class="knopka" style="width:100%;">Открыть диалоги</button>
+        </div>
+
+        <!-- Рабочий стол -->
+        <div id="chat_blok" class="skritiy">
+            <div class="korobka" style="padding: 8px 12px; margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center;">
+                <div>Вы: <strong id="moy_nik_tuda" style="color:#3b5998;">-</strong></div>
+                <button id="knopka_nazad_mob" class="knopka mini skritiy" onclick="показатьСписокЧатовНаМобиле()">↩ К чатам</button>
+            </div>
+            
+            <div class="messenger_layout">
+                <!-- Левая колонка -->
+                <div id="левая_панель" class="lebo_kolonka">
+                    <div class="korobka" style="padding: 8px; box-sizing: border-box; margin: 0;">
+                        <div style="display:flex; gap:4px;">
+                            <input id="sobesednik_nick" type="text" class="pole" style="margin:0;" placeholder="Ник друга...">
+                            <button onclick="открытьПоНику()" class="knopka">ОК</button>
+                        </div>
+                    </div>
+                    <div class="spisok_chatov">
+                        <div class="zagolovok_sekcii">Мои диалоги:</div>
+                        <div id="kontakti_v_spiske"></div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка -->
+                <div id="правая_панель" class="chat_rabochaya_zona mob_skrit">
+                    <div id="zona_zaglushka" class="korobka" style="height: 380px; display: flex; align-items: center; justify-content: center; color: #777; text-align:center;">
+                        Выберите чат слева или введите ник нового друга
+                    </div>
+
+                    <div id="zona_perepiski" class="korobka skritiy" style="margin: 0; box-sizing: border-box;">
+                        <div style="font-weight:bold; color:#3b5998; margin-bottom:8px; font-size:13px; border-bottom:1px solid #e1e1e1; padding-bottom:5px;">
+                            Диалог с: <span id="imya_druga">-</span>
+                        </div>
+                        <div id="okno_sms" class="okno_chat"></div>
+                        
+                        <!-- Форма ввода сообщения -->
+                        <div id="форма_редактирования_инфо" class="skritiy" style="background:#fff9d7; padding:4px; border:1px solid #e2c822; margin-bottom:4px; font-size:11px;">
+                            Редактирование сообщения... <span style="color:blue; cursor:pointer; float:right;" onclick="отменитьРежимРедактирования()">Отмена</span>
+                        </div>
+                        <div style="display:flex; flex-direction:column; gap:6px;">
+                            <input id="sms_text" type="text" class="pole" style="margin:0;" placeholder="Введите сообщение..." onkeypress="if(event.keyCode===13)отправитьСмс()">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:5px;">
+                                <input type="file" id="sms_photo" accept="image/*" style="font-size:11px; max-width:160px;">
+                                <button onclick="отправитьСмс()" class="knopka" id="knopka_poslat">Послать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gun = Gun(['https://gun-manhattan.herokuapp.com/gun', 'https://gundb-relay.onrender.com/gun']);
+        const база_чат = gun.get('v25_messenger_solid');
+        
+        let мойНик = '', другНик = '', текущаяКомната = null, списокКонтактов = {};
+        let idРедактируемогоСообщения = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const autoNick = localStorage.getItem('messenger_auto_nick');
+            if (autoNick) { document.getElementById('mes_nick').value = autoNick; войтиВЧат(); }
+        });
+
+        function войтиВЧат() {
+            мойНик = document.getElementById('mes_nick').value.trim().toLowerCase().replace(/\s+/g, '');
+            if(!мойНик) return alert('Введите ник!');
+            document.getElementById('moy_nik_tuda').innerText = '@' + мойНик;
+            document.getElementById('vhod_blok').classList.add('skritiy');
+            document.getElementById('chat_blok').classList.remove('skritiy');
+            загрузитьСписокКонтактов();
+        }
+
+        function загрузитьСписокКонтактов() {
+            база_чат.get('contacts').get(мойНик).map().on((status, nick) => {
+                if (status === 'active' && nick !== мойНик) {
+                    списокКонтактов[nick] = true;
+                    обновитьDOMСпискаКонтактов();
+                }
+            });
+        }
+
+        function обновитьDOMСпискаКонтактов() {
+            const контейнер = document.getElementById('kontakti_v_spiske');
+            контейнер.innerHTML = '';
+            const ники = Object.keys(списокКонтактов).sort();
+            if (ники.length === 0) {
+                контейнер.innerHTML = '<div style="color:#999; padding:10px; text-align:center;">Нет активных чатов</div>';
+                return;
+            }
+            ники.forEach(nick => {
+                const эл = document.createElement('div');
+                эл.className = 'chat_element_spiska' + (nick === другНик ? ' vibran' : '');
+                эл.innerText = '💬 @' + nick;
+                эл.onclick = () => инициализироватьДиалог(nick);
+                контейнер.appendChild(эл);
+            });
+        }
+
+        function открытьПоНику() {
+            const nick = document.getElementById('sobesednik_nick').value.trim().toLowerCase().replace(/\s+/g, '');
+            if (!nick || nick === мойНик) return alert('Укажите корректный ник');
+            document.getElementById('sobesednik_nick').value = '';
+            инициализироватьДиалог(nick);
+        }
+
+        function показатьСписокЧатовНаМобиле() {
+            document.getElementById('левая_панель').classList.remove('mob_skrit');
+            document.getElementById('правая_панель').classList.add('mob_skrit');
+            document.getElementById('knopka_nazad_mob').classList.add('skritiy');
+        }
+
+        function инициализироватьДиалог(nick) {
+            другНик = nick;
+            idРедактируемогоСообщения = null;
+            отменитьРежимРедактирования();
+
+            if (window.innerWidth <= 600) {
+                document.getElementById('левая_панель').classList.add('mob_skrit');
+                document.getElementById('правая_панель').classList.remove('mob_skrit');
+                document.getElementById('knopka_nazad_mob').classList.remove('skritiy');
+            } else {
+                // На ПК убираем мобильные скрытия, если они застряли в памяти
+                document.getElementById('левая_панель').classList.remove('mob_skrit');
+                document.getElementById('правая_панель').classList.remove('mob_skrit');
+                document.getElementById('knopka_nazad_mob').classList.add('skritiy');
+            }
+
+            document.getElementById('zona_zaglushka').classList.add('skritiy');
+            document.getElementById('zona_perepiski').classList.remove('skritiy');
+            document.getElementById('imya_druga').innerText = '@' + другНик;
+            document.getElementById('okno_sms').innerHTML = '';
+            
+            обновитьDOMСпискаКонтактов();
+
+            const комнатаИмя = [мойНик, другНик].sort().join('_id_');
+            текущаяКомната = база_чат.get('rooms').get(комнатаИмя);
+
+            текущаяКомната.map().off(); 
+            текущаяКомната.map().on((data) => {
+                if(!data || !data.id) return;
+                вывестиИлиОбновитьСообщение(data);
+            });
+        }
+
+        function отправитьСмс() {
+            const txt = document.getElementById('sms_text').value.trim();
+            const photoFile = document.getElementById('sms_photo').files[0];
+            if(!txt && !photoFile && !idРедактируемогоСообщения) return;
+
+            if (idРедактируемогоСообщения) {
+                текущаяКомната.get(idРедактируемогоСообщения).get('text').put(txt);
+                текущаяКомната.get(idРедактируемогоСообщения).get('edited').put(true);
+                отменитьРежимРедактирования();
+                return;
+            }
+
+            if (photoFile) {
+                szhatFoto(photoFile, 400, (szhatiy_kod) => {
+                    publikovatСмс(txt, szhatiy_kod);
+                });
+            } else {
+                publikovatСмс(txt, '');
+            }
+        }
+
+        function publikovatСмс(txt, imgData) {
+            const smsId = 'msg_' + Date.now() + '_' + Math.random().toString(36).substr(2,3);
+            текущаяКомната.get(smsId).put({
+                id: smsId, from: мойНик, text: txt, img: imgData,
+                time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                timestamp: Date.now(), deleted: false, edited: false
+            });
+            база_чат.get('contacts').get(мойНик).get(другНик).put('active');
+            база_чат.get('contacts').get(другНик).get(мойНик).put('active');
+            
+            document.getElementById('sms_text').value = '';
+            document.getElementById('sms_photo').value = '';
+        }
+
+        function вывестиИлиОбновитьСообщение(data) {
+            const domId = 'dom_' + data.id;
+            let блок = document.getElementById(domId);
+
+            if (data.deleted) {
+                if (блок) блок.remove();
+                return;
+            }
+
+            if (!блок) {
+                блок = document.createElement('div');
+                блок.id = domId;
+                блок.className = 'sms ' + (data.from === мойНик ? 'moya' : 'chuzhaya');
+                document.getElementById('okno_sms').appendChild(блок);
+            }
+
+            let imgHtml = data.img ? `<img src="${data.img}" class="kartinka_v_sms">` : '';
+            let editMarker = data.edited ? `<span class="metka_edit">(ред.)</span>` : '';
+            
+            let knopkiУправления = '';
+            if (data.from === мойНик) {
+                knopkiУправления = `
+                    <div class="upravlenie_sms">
+                        <button class="knopka mini" onclick="включитьРедактирование('${data.id}', '${экранировать(data.text)}')">Ред.</button>
+                        <button class="knopka mini del" onclick="удалитьСообщение('${data.id}')">Удал.</button>
+                    </div>
+                `;
+            }
+
+            блок.innerHTML = `
+                <div class="avtor"><span>@${экранировать(data.from)} ${editMarker}</span><span class="vremya">${data.time}</span></div>
+                <div class="sms_tekst_vnutri">${экранировать(data.text)}</div>
+                ${imgHtml}
+                ${knopkiУправления}
+            `;
+            
+            const okno = document.getElementById('okno_sms');
+            okno.scrollTop = okno.scrollHeight;
+        }
+
+        function включитьРедактирование(id, staryТекст) {
+            idРедактируемогоСообщения = id;
+            document.getElementById('sms_text').value = staryТекст;
+            document.getElementById('форма_редактирования_инфо').classList.remove('skritiy');
+            document.getElementById('knopka_poslat').innerText = 'Сохранить';
+            document.getElementById('sms_photo').classList.add('skritiy');
+        }
+
+        function отменитьРежимРедактирования() {
+            idРедактируемогоСообщения = null;
+            document.getElementById('sms_text').value = '';
+            document.getElementById('форма_редактирования_инфо').classList.add('skritiy');
+            document.getElementById('knopka_poslat').innerText = 'Послать';
+            document.getElementById('sms_photo').classList.remove('skritiy');
+        }
+
+        function удалитьСообщение(id) {
+            if(confirm('Удалить сообщение для всех?')) {
+                текущаяКомната.get(id).get('deleted').put(true);
+            }
+        }
+
+        function szhatFoto(file, max_size, callback) {
+            const chitalka = new FileReader();
+            chitalka.onloadend = () => {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width, h = img.height;
+                    if (w > max_size || h > max_size) {
+                        if (w > h) { h = Math.round((h * max_size) / w); w = max_size; }
+                        else { w = Math.round((w * max_size) / h); h = max_size; }
+                    }
+                    canvas.width = w; canvas.height = h;
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL('image/jpeg', 0.5));
+                };
+                img.src = chitalka.result;
+            };
+            chitalka.readAsDataURL(file);
+        }
+
+        function экранировать(str) { return str ? str.replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t)) : ''; }
+    </script>
+</body>
+</html>
